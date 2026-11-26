@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: elastic-ml-dispatcher
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elastic-ml-dispatcher
+  template:
+    metadata:
+      labels:
+        app: elastic-ml-dispatcher
+    spec:
+      containers:
+        - name: dispatcher
+          image: elastic-ml-dispatcher:v2-fix-os-20261112-9f6d7a2
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8003
+          env:
+            - name: WORKER_URL
+              value: "http://elastic-ml-worker:8000"

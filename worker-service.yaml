@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: elastic-ml-worker
+spec:
+  clusterIP: None
+  selector:
+    app: elastic-ml-worker
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000

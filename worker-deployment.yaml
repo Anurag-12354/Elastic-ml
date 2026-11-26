@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: elastic-ml-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elastic-ml-worker
+  template:
+    metadata:
+      labels:
+        app: elastic-ml-worker
+    spec:
+      containers:
+        - name: worker
+          image: elastic-ml-worker:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "1"
+            limits:
+              cpu: "1"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
